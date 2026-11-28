@@ -1,311 +1,159 @@
 <!DOCTYPE html>
-<html lang="hu">
-<head>
-<meta charset="utf-8">
+<html lang="hu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Edzésidőzítő</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<title>Paragon</title>
 <style>
-:root{--bg:#E9EEF2;--surface:#fff;--ink:#12263A;--mute:#5B6B7A;--line:#D3DCE3;--work:#0B7A75;--rest:#E07B16;--onacc:#fff;--danger:#B3261E;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1B27;--surface:#18283A;--ink:#E8EEF3;--mute:#93A3B2;--line:#27394D;--work:#1FA9A1;--rest:#F2A04A;--danger:#F28B82}}
-:root[data-theme="dark"]{--bg:#0F1B27;--surface:#18283A;--ink:#E8EEF3;--mute:#93A3B2;--line:#27394D;--work:#1FA9A1;--rest:#F2A04A;--danger:#F28B82}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--work);outline-offset:2px}
-.wrap{max-width:560px;margin:0 auto;padding:20px 16px 120px}
-h1{font:700 34px/1 'Barlow Condensed',Barlow,sans-serif;margin:8px 0 4px}
-.sum{color:var(--mute);margin:0 0 18px}
-.list{display:flex;flex-direction:column;gap:10px}
-.ex{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
-.thumb{width:64px;height:64px;border-radius:8px;background:var(--bg) center/cover no-repeat;display:grid;place-items:center;color:var(--mute);font:700 22px 'Barlow Condensed',sans-serif}
-.ex b{display:block;font-weight:600;font-size:17px}
-.ex span{color:var(--mute);font-size:14px}
-.tools{display:flex;flex-direction:column;gap:4px}
-.tools .row{display:flex;gap:4px}
-.ib{width:38px;height:34px;border:1px solid var(--line);background:transparent;border-radius:8px;font-size:15px}
-.ib:disabled{opacity:.3}
-.add{margin-top:12px;width:100%;padding:14px;border:2px dashed var(--line);background:transparent;border-radius:12px;color:var(--mute);font-weight:600}
-.empty{padding:28px 10px;text-align:center;color:var(--mute)}
+:root{--bg:#E9EEF2;--sf:#fff;--ink:#12263A;--mute:#5B6B7A;--line:#D3DCE3;--work:#0B7A75;--rest:#E07B16;--dg:#B3261E;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1B27;--sf:#18283A;--ink:#E8EEF3;--mute:#93A3B2;--line:#27394D;--work:#1FA9A1;--rest:#F2A04A;--dg:#F28B82}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.w{max-width:560px;margin:0 auto;padding:12px 16px 110px}
+.top{display:flex;align-items:center;gap:8px;margin:6px 0 14px}.top h1{font-size:28px;margin:0;flex:1;line-height:1.1}
+.ib,.sm{border:1px solid var(--line);background:var(--sf);border-radius:9px;min-width:38px;height:36px;padding:0 10px;font-weight:600}
+.ib:disabled{opacity:.3}.dg{color:var(--dg)}
+.home{display:grid;gap:14px;margin-top:30px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 10px;background:var(--sf);border:1px solid var(--line);border-radius:18px;font-size:26px;font-weight:700;color:var(--work)}
+.tile svg{width:96px;height:96px}
+.card{display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:9px}
+.th{width:60px;height:60px;border-radius:8px;background:var(--bg) center/cover;display:grid;place-items:center;color:var(--mute);font-weight:700}
+.card b{display:block}.card span{color:var(--mute);font-size:14px}.tl{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:132px}
+.add{width:100%;padding:13px;margin:4px 0;border:2px dashed var(--line);background:transparent;border-radius:12px;color:var(--mute);font-weight:600}
+.row2{display:flex;gap:8px;margin-top:6px}.row2 .sm{flex:1;height:42px}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
-.go{display:block;width:100%;max-width:528px;margin:0 auto;padding:16px;border:0;border-radius:14px;background:var(--work);color:var(--onacc);font:700 24px 'Barlow Condensed',sans-serif;letter-spacing:.03em}
-.go:disabled{opacity:.4}
-dialog{width:min(520px,calc(100% - 24px));border:0;border-radius:16px;padding:18px;background:var(--surface);color:var(--ink);max-height:90vh;overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.5)}
+.go{display:block;width:100%;max-width:528px;margin:0 auto;padding:15px;border:0;border-radius:14px;background:var(--work);color:#fff;font-size:22px;font-weight:700}.go:disabled{opacity:.4}
 label{display:block;font-weight:600;margin:12px 0 4px}
-input[type=text],input[type=number]{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:17px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pic{display:flex;gap:12px;align-items:center}
-.pic .thumb{width:84px;height:84px;flex:none}
-.btns{display:flex;gap:10px;margin-top:18px}
-.btns button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:600}
-.btns .ok{background:var(--work);border-color:var(--work);color:var(--onacc)}
-.btns .del{color:var(--danger)}
-.sm{padding:9px 12px;border:1px solid var(--line);background:transparent;border-radius:8px;font-weight:600}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--sf);font-size:16px}
+textarea{min-height:130px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ing{display:grid;grid-template-columns:1fr 78px 66px 38px;gap:6px;margin-bottom:6px}
+.hero{height:190px;border-radius:14px;background:var(--sf) center/cover;margin-bottom:12px}
+.chk{display:flex;gap:10px;align-items:center;padding:10px;background:var(--sf);border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.chk input{width:22px;height:22px;accent-color:var(--work)}.chk.on span{text-decoration:line-through;color:var(--mute)}
+.step{white-space:pre-wrap;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stp{display:flex;align-items:center;gap:12px;margin:10px 0}.stp b{font-size:20px;min-width:32px;text-align:center}
+.pic{display:flex;gap:12px;align-items:center}.pic .th{width:84px;height:84px}
+dialog{width:min(520px,calc(100% - 24px));border:0;border-radius:16px;padding:16px;background:var(--sf);color:var(--ink);max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.5)}.btns{display:flex;gap:10px;margin-top:16px}.btns button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:600}.btns .ok{background:var(--work);border-color:var(--work);color:#fff}
 #play{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:var(--work);color:#fff;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-#play.on{display:flex}
-#play.rest{background:var(--rest)}
-#play.done{background:var(--ink);color:var(--bg)}
+#play.on{display:flex}#play.rest{background:var(--rest)}#play.done{background:var(--ink);color:var(--bg)}
 .pimg{flex:1;min-height:0;margin:14px 14px 0;border-radius:16px;background:rgba(255,255,255,.14) center/contain no-repeat}
-.ptxt{text-align:center;padding:10px 16px 0}
-.phase{font:600 18px Barlow,sans-serif;opacity:.9}
-.pname{font:700 36px/1.05 'Barlow Condensed',sans-serif;margin:2px 0}
-.clock{font:700 120px/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
-.pnext{opacity:.85;min-height:1.4em}
-.ctl{display:flex;justify-content:center;gap:14px;padding:12px 16px 18px}
-.ctl button{width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.15);color:inherit;font-size:24px}
-.ctl .big{width:84px;height:84px;background:#fff;color:#12263A;border-color:#fff;font-size:30px}
-.prog{height:6px;background:rgba(255,255,255,.25)}
-.prog i{display:block;height:100%;width:0;background:#fff}
-@media (max-height:640px){.clock{font-size:84px}.pimg{display:none}}
-@media (prefers-reduced-motion:no-preference){.prog i{transition:width .25s linear}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <h1>Edzésterv</h1>
-  <p class="sum" id="sum"></p>
-  <div class="list" id="list"></div>
-  <button class="add" id="add">+ Új gyakorlat</button>
-</div>
-<div class="bar"><button class="go" id="start">Edzés indítása</button></div>
-
-<dialog id="dlg">
-  <h2 id="dtitle" style="margin:0;font:700 26px 'Barlow Condensed',sans-serif">Gyakorlat</h2>
-  <label for="fname">Név</label>
-  <input type="text" id="fname" placeholder="pl. Jumping jack" maxlength="60">
-  <div class="two">
-    <div><label for="fwork">Munka (mp)</label><input type="number" id="fwork" min="1" max="3600" inputmode="numeric"></div>
-    <div><label for="frest">Pihenő (mp)</label><input type="number" id="frest" min="0" max="3600" inputmode="numeric"></div>
-  </div>
-  <label>Kép</label>
-  <div class="pic">
-    <div class="thumb" id="fprev">–</div>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <button class="sm" id="fpick" type="button">Kép kiválasztása</button>
-      <button class="sm" id="fclear" type="button">Kép törlése</button>
-    </div>
-    <input type="file" id="ffile" accept="image/*" hidden>
-  </div>
-  <div class="btns">
-    <button class="del" id="fdel" type="button">Törlés</button>
-    <button id="fcancel" type="button">Mégse</button>
-    <button class="ok" id="fsave" type="button">Mentés</button>
-  </div>
-</dialog>
-
-<div id="play" role="dialog" aria-label="Edzés">
-  <div class="prog"><i id="pbar"></i></div>
-  <div class="pimg" id="pimg"></div>
-  <div class="ptxt">
-    <div class="phase" id="pphase"></div>
-    <div class="pname" id="pname"></div>
-    <div class="clock" id="pclock">0</div>
-    <div class="pnext" id="pnext"></div>
-  </div>
-  <div class="ctl">
-    <button id="pprev" aria-label="Előző">⏮</button>
-    <button class="big" id="ppause" aria-label="Szünet">⏸</button>
-    <button id="pnextb" aria-label="Következő">⏭</button>
-    <button id="pclose" aria-label="Kilépés">✕</button>
-  </div>
-</div>
-
+.ptxt{text-align:center;padding:10px 16px 0}.pname{font-size:34px;font-weight:700;line-height:1.05}.clock{font-size:110px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.ctl{display:flex;justify-content:center;gap:14px;padding:12px 16px 18px}.ctl button{width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.15);color:inherit;font-size:24px}.ctl .big{width:82px;height:82px;background:#fff;color:#12263A}
+.prog{height:6px;background:rgba(255,255,255,.25)}.prog i{display:block;height:100%;width:0;background:#fff}
+@media(max-height:640px){.clock{font-size:80px}.pimg{display:none}}
+</style></head><body>
+<div class="w" id="app"></div>
+<div id="bar"></div>
+<input type="file" id="ffile" accept="image/*" hidden><input type="file" id="fimp" accept=".json,application/json,text/plain" hidden>
+<dialog id="dlg"><h2 style="margin:0">Gyakorlat</h2>
+<label>Név</label><input type="text" id="xn" maxlength="60">
+<div class="two"><div><label>Munka (mp)</label><input type="number" id="xw" min="1" inputmode="numeric"></div><div><label>Pihenő (mp)</label><input type="number" id="xr" min="0" inputmode="numeric"></div></div>
+<label>Kép</label><div class="pic"><div class="th" id="xp">–</div><div style="display:flex;flex-direction:column;gap:8px"><button class="sm" data-a="xpick">Kép kiválasztása</button><button class="sm" data-a="xclr">Kép törlése</button></div></div>
+<div class="btns"><button class="dg" data-a="xdel" id="xd">Törlés</button><button data-a="xcan">Mégse</button><button class="ok" data-a="xsave">Mentés</button></div></dialog>
+<div id="play"><div class="prog"><i id="pb"></i></div><div class="pimg" id="pi"></div>
+<div class="ptxt"><div id="pph"></div><div class="pname" id="pn"></div><div class="clock" id="pc">0</div><div id="px" style="opacity:.85;min-height:1.4em"></div></div>
+<div class="ctl"><button data-a="pprev">⏮</button><button class="big" data-a="ppause" id="pp">⏸</button><button data-a="pnext">⏭</button><button data-a="pclose">✕</button></div></div>
 <script>
 (function(){
-var KEY='edzesterv-v1';
-var plan=load();
-var editId=null, editImg='';
-var $=function(id){return document.getElementById(id)};
-
-function load(){
-  try{var s=localStorage.getItem(KEY);if(s){var p=JSON.parse(s);if(Array.isArray(p))return p}}catch(e){}
-  return [
-    {id:uid(),name:'Jumping jack',work:50,rest:10,img:''},
-    {id:uid(),name:'Guggolás',work:30,rest:10,img:''}
-  ];
-}
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(plan))}
-  catch(e){alert('A mentés nem sikerült (valószínűleg elfogyott a tárhely). Próbálj kisebb vagy kevesebb képet használni.')}
-}
-function uid(){return Math.random().toString(36).slice(2,10)}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function fmt(sec){var m=Math.floor(sec/60),s=sec%60;return m+':'+(s<10?'0':'')+s}
-
-function render(){
-  var total=0;plan.forEach(function(e,i){total+=e.work+(i<plan.length-1?e.rest:0)});
-  $('sum').textContent=plan.length?plan.length+' gyakorlat, kb. '+fmt(total)+' perc':'';
-  $('start').disabled=!plan.length;
-  var L=$('list');
-  if(!plan.length){L.innerHTML='<div class="empty">Még nincs gyakorlat. Add hozzá az elsőt.</div>';return}
-  L.innerHTML=plan.map(function(e,i){
-    var th=e.img?'style="background-image:url('+e.img+')"':'';
-    return '<div class="ex" data-id="'+e.id+'">'+
-      '<div class="thumb" '+th+'>'+(e.img?'':(i+1))+'</div>'+
-      '<div><b>'+esc(e.name||'Névtelen')+'</b><span>'+e.work+' mp munka, '+e.rest+' mp pihenő</span></div>'+
-      '<div class="tools"><div class="row">'+
-        '<button class="ib" data-a="up" '+(i==0?'disabled':'')+' aria-label="Fel">↑</button>'+
-        '<button class="ib" data-a="down" '+(i==plan.length-1?'disabled':'')+' aria-label="Le">↓</button></div>'+
-      '<div class="row"><button class="ib" data-a="edit" aria-label="Szerkesztés">✎</button>'+
-        '<button class="ib" data-a="dup" aria-label="Másolás">⧉</button></div></div></div>';
-  }).join('');
-}
-$('list').addEventListener('click',function(ev){
-  var b=ev.target.closest('button');if(!b)return;
-  var card=b.closest('.ex');var id=card.getAttribute('data-id');
-  var i=plan.findIndex(function(e){return e.id===id});if(i<0)return;
-  var a=b.getAttribute('data-a');
-  if(a==='up'&&i>0){var t=plan[i];plan[i]=plan[i-1];plan[i-1]=t;save();render()}
-  else if(a==='down'&&i<plan.length-1){var t2=plan[i];plan[i]=plan[i+1];plan[i+1]=t2;save();render()}
-  else if(a==='dup'){var c=JSON.parse(JSON.stringify(plan[i]));c.id=uid();plan.splice(i+1,0,c);save();render()}
-  else if(a==='edit'){openEdit(id)}
-});
-
-/* szerkesztő */
-function openEdit(id){
-  editId=id;var e=id?plan.find(function(x){return x.id===id}):{name:'',work:30,rest:10,img:''};
-  $('dtitle').textContent=id?'Gyakorlat szerkesztése':'Új gyakorlat';
-  $('fname').value=e.name;$('fwork').value=e.work;$('frest').value=e.rest;editImg=e.img||'';
-  $('fdel').style.display=id?'':'none';
-  showPrev();$('dlg').showModal();
-}
-function showPrev(){
-  var p=$('fprev');
-  if(editImg){p.style.backgroundImage='url('+editImg+')';p.textContent=''}
-  else{p.style.backgroundImage='';p.textContent='–'}
-}
-$('add').onclick=function(){openEdit(null)};
-$('fcancel').onclick=function(){$('dlg').close()};
-$('fpick').onclick=function(){$('ffile').click()};
-$('fclear').onclick=function(){editImg='';showPrev()};
-$('ffile').onchange=function(){
-  var f=this.files[0];if(!f)return;
-  var url=URL.createObjectURL(f),im=new Image();
-  im.onload=function(){
-    var M=640,r=Math.min(1,M/Math.max(im.width,im.height));
-    var c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
-    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-    editImg=c.toDataURL('image/jpeg',0.75);URL.revokeObjectURL(url);showPrev();
-  };
-  im.onerror=function(){alert('Ezt a képet nem lehet megnyitni.')};
-  im.src=url;this.value='';
-};
-$('fsave').onclick=function(){
-  var name=$('fname').value.trim()||'Gyakorlat';
-  var work=Math.max(1,parseInt($('fwork').value,10)||30);
-  var rest=Math.max(0,parseInt($('frest').value,10)||0);
-  if(editId){var e=plan.find(function(x){return x.id===editId});e.name=name;e.work=work;e.rest=rest;e.img=editImg}
-  else plan.push({id:uid(),name:name,work:work,rest:rest,img:editImg});
-  save();render();$('dlg').close();
-};
-$('fdel').onclick=function(){
-  if(!confirm('Biztosan törlöd ezt a gyakorlatot?'))return;
-  plan=plan.filter(function(x){return x.id!==editId});save();render();$('dlg').close();
-};
-
-/* hang */
-var ac=null;
-function beep(freq,dur,when){
-  if(!ac)return;
-  var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(when||0);
-  o.type='sine';o.frequency.value=freq;
-  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.6,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+0.02);
-}
-function tick(){beep(880,0.12)}
-function change(work){beep(work?1318:988,0.35);beep(work?1760:1318,0.25,0.18)}
-function finish(){beep(988,0.2);beep(1318,0.2,0.25);beep(1760,0.5,0.5)}
-
-/* lejátszó */
-var ph=[],idx=0,endAt=0,remMs=0,paused=false,timer=null,lastShown=-1,lock=null;
-function build(){
-  ph=[{t:'prep',dur:5,i:0}];
-  plan.forEach(function(e,i){
-    ph.push({t:'work',dur:e.work,i:i});
-    if(i<plan.length-1&&e.rest>0)ph.push({t:'rest',dur:e.rest,i:i+1});
-  });
-}
-function startPhase(n){
-  idx=n;var p=ph[idx];lastShown=-1;
-  remMs=p.dur*1000;endAt=Date.now()+remMs;
-  var e=plan[p.i],P=$('play');
-  P.className='on'+(p.t==='rest'?' rest':'');
-  var next;
-  if(p.t==='work'){
-    $('pphase').textContent='Munka';$('pname').textContent=e.name;
-    var nx=nextEx(idx);$('pnext').textContent=nx?'Következő: '+nx.name:'Ez az utolsó gyakorlat';
-  }else{
-    $('pphase').textContent=p.t==='prep'?'Készülj':'Pihenő';
-    $('pname').textContent=e.name;$('pnext').textContent='Következő gyakorlat';
-  }
-  $('pimg').style.backgroundImage=e.img?'url('+e.img+')':'';
-  $('pimg').style.visibility=e.img?'visible':'hidden';
-  $('pbar').style.width=(idx/ph.length*100)+'%';
-  paint();
-}
-function nextEx(n){
-  for(var k=n+1;k<ph.length;k++){if(ph[k].t==='work')return plan[ph[k].i]}
-  return null;
-}
-function paint(){
-  var ms=paused?remMs:Math.max(0,endAt-Date.now());
-  var s=Math.ceil(ms/1000);$('pclock').textContent=s;
-  return s;
-}
-function loop(){
-  if(paused)return;
-  var left=endAt-Date.now();
-  var s=paint();
-  if(s!==lastShown){lastShown=s;if(s>0&&s<=3)tick()}
-  if(left<=0)advance(1);
-}
-function advance(d){
-  var n=idx+d;
-  if(n<0)n=0;
-  if(n>=ph.length){done();return}
-  if(d>0){change(ph[n].t==='work')}
-  startPhase(n);
-}
-function done(){
-  finish();clearInterval(timer);timer=null;
-  $('play').className='on done';
-  $('pphase').textContent='Kész';$('pname').textContent='Szép munka!';
-  $('pclock').textContent='✓';$('pnext').textContent='';
-  $('pimg').style.visibility='hidden';$('pbar').style.width='100%';
-  $('ppause').textContent='↺';paused=false;
-}
-$('start').onclick=function(){
-  if(!plan.length)return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}
-  build();paused=false;$('ppause').textContent='⏸';
-  startPhase(0);beep(988,0.15);
-  clearInterval(timer);timer=setInterval(loop,150);
-  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l}).catch(function(){})}catch(e){}
-};
-$('ppause').onclick=function(){
-  if($('play').classList.contains('done')){$('start').onclick();return}
-  if(paused){paused=false;endAt=Date.now()+remMs;$('ppause').textContent='⏸'}
-  else{remMs=Math.max(0,endAt-Date.now());paused=true;$('ppause').textContent='▶'}
-};
-$('pnextb').onclick=function(){if(!$('play').classList.contains('done')){paused=false;$('ppause').textContent='⏸';advance(1)}};
-$('pprev').onclick=function(){
-  if($('play').classList.contains('done'))return;
-  paused=false;$('ppause').textContent='⏸';
-  /* az aktuális fázis elejére, vagy ha már az elején vagyunk, az előző munka-fázisra */
-  var elapsed=ph[idx].dur*1000-(endAt-Date.now());
-  if(elapsed>2000||idx===0){startPhase(idx)}
-  else{var n=idx-1;if(ph[n]&&ph[n].t==='rest')n=Math.max(0,n-1);startPhase(n)}
-};
-$('pclose').onclick=function(){
-  if(!$('play').classList.contains('done')&&!confirm('Kilépsz az edzésből?'))return;
-  clearInterval(timer);timer=null;$('play').className='';
-  try{if(lock){lock.release();lock=null}}catch(e){}
-};
-render();
+var $=function(i){return document.getElementById(i)},K='paragon-v2';
+function u(){return Math.random().toString(36).slice(2,10)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mm(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function num(a){return String(Math.round(a*100)/100).replace('.',',')}
+var D=load(),S={v:'home',id:null},H=[],E=null,XI=null,XE='',IMGCB=null;
+function load(){try{var s=JSON.parse(localStorage.getItem(K));if(s&&s.w&&s.r)return s}catch(e){}
+var o=[];try{o=JSON.parse(localStorage.getItem('edzesterv-v1'))||[]}catch(e){}
+if(!o.length)o=[{id:u(),name:'Jumping jack',work:50,rest:10,img:''},{id:u(),name:'Guggolás',work:30,rest:10,img:''}];
+return{w:[{id:u(),name:'Edzésterv',ex:o}],r:[]}}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert('Nem sikerült menteni (elfogyott a tárhely?). Használj kisebb vagy kevesebb képet.')}}
+function go(v,id){H.push([S.v,S.id]);S={v:v,id:id};if(v==='rv'){S.srv=find(D.r,id).serv}R()}
+function back(){var p=H.pop();if(p){S={v:p[0],id:p[1]};if(S.v==='rv')S.srv=find(D.r,S.id).serv;R()}}
+function find(a,id){return a.filter(function(x){return x.id===id})[0]}
+function top(t,b,x){return'<div class="top">'+(b?'<button class="ib" data-a="back">‹</button>':'')+'<h1>'+esc(t)+'</h1>'+(x||'')+'</div>'}
+var DUMB='<svg viewBox="0 0 64 64" fill="currentColor"><rect x="4" y="22" width="6" height="20" rx="2"/><rect x="11" y="16" width="8" height="32" rx="2"/><rect x="19" y="29" width="26" height="6"/><rect x="45" y="16" width="8" height="32" rx="2"/><rect x="54" y="22" width="6" height="20" rx="2"/></svg>';
+var POT='<svg viewBox="0 0 64 64" fill="currentColor"><path d="M10 26h44v14a14 14 0 0 1-14 14H24a14 14 0 0 1-14-14z"/><rect x="5" y="22" width="54" height="5" rx="2"/><rect x="26" y="14" width="12" height="6" rx="3"/><path d="M2 30h6v4H2zM56 30h6v4h-6z"/></svg>';
+function thumb(img,t){return'<div class="th"'+(img?' style="background-image:url('+img+')"':'')+'>'+(img?'':t)+'</div>'}
+function R(){var h='',bar='',v=S.v;window.scrollTo(0,0);
+if(v==='home')h='<div class="home"><button class="tile" data-a="go" data-v="wl">'+DUMB+'Edzés</button><button class="tile" data-a="go" data-v="rl">'+POT+'Főzés</button></div>';
+else if(v==='wl'||v==='rl'){var W=v==='wl',L=W?D.w:D.r;h=top(W?'Edzések':'Receptek',1);
+h+=L.map(function(x,i){var sub=W?x.ex.length+' gyakorlat, kb. '+mm(tot(x))+' perc':(x.ing.length+' összetevő'+(x.kcal?', '+x.kcal+' kcal/adag':''));
+return'<div class="card" data-id="'+x.id+'" data-k="'+v+'">'+thumb(W?'':x.img,i+1)+'<div data-a="open"><b>'+esc(x.name)+'</b><span>'+sub+'</span></div><div class="tl"><button class="ib" data-a="cp">⧉</button><button class="ib" data-a="ex1">⇪</button><button class="ib dg" data-a="del">✕</button></div></div>'}).join('')||'<p style="color:var(--mute)">Még nincs elem.</p>';
+h+='<button class="add" data-a="new">+ '+(W?'Új edzés':'Új recept')+'</button><div class="row2"><button class="sm" data-a="exall">Összes exportálása</button><button class="sm" data-a="imp">Importálás</button></div>'}
+else if(v==='we'){var w=find(D.w,S.id);h=top(w.name,1,'<button class="ib" data-a="ren">✎</button>')+w.ex.map(function(e,i){return'<div class="card" data-id="'+e.id+'">'+thumb(e.img,i+1)+'<div><b>'+esc(e.name)+'</b><span>'+e.work+' mp munka, '+e.rest+' mp pihenő</span></div><div class="tl"><button class="ib" data-a="up"'+(i?'':' disabled')+'>↑</button><button class="ib" data-a="dn"'+(i<w.ex.length-1?'':' disabled')+'>↓</button><button class="ib" data-a="xe">✎</button><button class="ib" data-a="xcp">⧉</button></div></div>'}).join('')+'<button class="add" data-a="xnew">+ Új gyakorlat</button>';
+bar='<div class="bar"><button class="go" data-a="start"'+(w.ex.length?'':' disabled')+'>Edzés indítása</button></div>'}
+else if(v==='rv'){var r=find(D.r,S.id),f=S.srv/r.serv;r.chk=r.chk||{};
+h=top(r.name,1,'<button class="ib" data-a="redit">✎</button><button class="ib" data-a="ex1r">⇪</button>')+(r.img?'<div class="hero" style="background-image:url('+r.img+')"></div>':'')+
+'<div class="stp"><span>Adag:</span><button class="ib" data-a="m">−</button><b>'+S.srv+'</b><button class="ib" data-a="p">+</button>'+(r.kcal?'<span style="color:var(--mute)">'+r.kcal+' kcal/adag</span>':'')+'</div>'+
+'<p style="color:var(--mute);margin:0 0 8px">Pipáld ki, ami már megvan itthon.</p>'+r.ing.map(function(g,i){return'<label class="chk'+(r.chk[i]?' on':'')+'" style="font-weight:500;margin:0 0 6px"><input type="checkbox" data-a="tick" data-i="'+i+'"'+(r.chk[i]?' checked':'')+'><span>'+num(g.a*f)+' '+g.u+' '+esc(g.n)+'</span></label>'}).join('')+
+(r.steps?'<h3>Elkészítés</h3><div class="step">'+esc(r.steps)+'</div>':'')}
+else if(v==='re'){h=top(E.name||'Új recept',1)+'<label>Név</label><input type="text" data-f="name" value="'+esc(E.name)+'"><label>Kép</label><div class="pic">'+thumb(E.img,'–')+'<div style="display:flex;flex-direction:column;gap:8px"><button class="sm" data-a="rpick">Kép kiválasztása</button><button class="sm" data-a="rclr">Kép törlése</button></div></div>'+
+'<div class="two"><div><label>Ennyi adagot ad az alapmennyiség</label><input type="number" min="1" inputmode="numeric" data-f="serv" value="'+E.serv+'"></div><div><label>Kalória (kcal/adag)</label><input type="number" min="0" inputmode="numeric" data-f="kcal" value="'+esc(E.kcal)+'"></div></div><label>Összetevők</label>'+
+E.ing.map(function(g,i){return'<div class="ing"><input type="text" placeholder="Név" data-f="n" data-i="'+i+'" value="'+esc(g.n)+'"><input type="number" step="any" placeholder="Menny." data-f="a" data-i="'+i+'" value="'+esc(g.a)+'"><select data-f="u" data-i="'+i+'">'+['g','ml','kk.','tk.','ek.'].map(function(x){return'<option'+(x===g.u?' selected':'')+'>'+x+'</option>'}).join('')+'</select><button class="ib dg" data-a="ridel" data-i="'+i+'">✕</button></div>'}).join('')+
+'<button class="add" data-a="riadd">+ Összetevő</button><label>Elkészítés lépésről lépésre</label><textarea data-f="steps">'+esc(E.steps)+'</textarea>';
+bar='<div class="bar"><button class="go" data-a="rsave">Recept mentése</button></div>'}
+$('app').innerHTML=h;$('bar').innerHTML=bar}
+function tot(x){var t=0;x.ex.forEach(function(e,i){t+=e.work+(i<x.ex.length-1?e.rest:0)});return t}
+function cl(o){return JSON.parse(JSON.stringify(o))}
+function fresh(o,k){o=cl(o);o.id=u();if(k==='wl')o.ex.forEach(function(e){e.id=u()});if(k==='rl')o.chk={};return o}
+function exp(k,items,name){var j=JSON.stringify({paragon:1,kind:k,items:items}),fn=(name.replace(/[^\w\-]+/g,'_')||'paragon')+'.paragon.json',P=window.Capacitor&&window.Capacitor.Plugins;
+if(P&&P.Filesystem&&P.Share){P.Filesystem.writeFile({path:fn,data:j,directory:'CACHE',encoding:'utf8'}).then(function(r){return P.Share.share({title:fn,files:[r.uri]})}).catch(function(e){var m=String(e&&e.message||e);if(!/cancel/i.test(m))alert('Exportálási hiba: '+m)});return}
+var b=new Blob([j],{type:'application/json'}),f=new File([b],fn,{type:'application/json'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}
+var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click()}
+function img(cb){IMGCB=cb;$('ffile').click()}
+$('ffile').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var url=URL.createObjectURL(f),im=new Image();
+im.onload=function(){var r=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);IMGCB(c.toDataURL('image/jpeg',.75))};
+im.onerror=function(){alert('Ezt a képet nem lehet megnyitni.')};im.src=url};
+$('fimp').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);if(o.paragon!==1||!Array.isArray(o.items))throw 0;var k=o.kind,L=k==='wl'?D.w:D.r;if(k!=='wl'&&k!=='rl')throw 0;
+o.items.forEach(function(x){L.push(fresh(x,k))});save();R();alert(o.items.length+' elem importálva.')}catch(e){alert('Ez a fájl nem Paragon exportfájl.')}};rd.readAsText(f)};
+function xshow(){$('xp').style.backgroundImage=XE?'url('+XE+')':'';$('xp').textContent=XE?'':'–'}
+function xopen(id){var w=find(D.w,S.id),e=id?find(w.ex,id):{name:'',work:30,rest:10,img:''};XI=id;$('xn').value=e.name;$('xw').value=e.work;$('xr').value=e.rest;XE=e.img||'';$('xd').style.display=id?'':'none';xshow();$('dlg').showModal()}
+document.addEventListener('input',function(ev){var t=ev.target,f=t.getAttribute('data-f');if(!f||!E)return;var i=t.getAttribute('data-i');if(i!==null)E.ing[+i][f]=f==='a'?t.value:t.value;else E[f]=t.value});
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a'),c=b.closest('[data-id]'),id=c&&c.getAttribute('data-id'),k=c&&c.getAttribute('data-k'),L;
+if(a==='back')back();else if(a==='go')go(b.getAttribute('data-v'));
+else if(a==='open'){if(k==='wl')go('we',id);else go('rv',id)}
+else if(a==='new'){if(S.v==='wl'){var n=prompt('Az edzés neve:');if(n){D.w.push({id:u(),name:n,ex:[]});save();R()}}else{E={id:null,name:'',img:'',serv:4,kcal:'',ing:[{n:'',a:'',u:'g'}],steps:''};H.push([S.v,S.id]);S={v:'re'};R()}}
+else if(a==='cp'){L=k==='wl'?D.w:D.r;var o=fresh(find(L,id),k);o.name+=' (másolat)';L.push(o);save();R()}
+else if(a==='del'){if(confirm('Biztosan törlöd?')){if(k==='wl')D.w=D.w.filter(function(x){return x.id!==id});else D.r=D.r.filter(function(x){return x.id!==id});save();R()}}
+else if(a==='ex1'){L=k==='wl'?D.w:D.r;var x=find(L,id);exp(k,[x],x.name)}
+else if(a==='exall'){exp(S.v,S.v==='wl'?D.w:D.r,S.v==='wl'?'edzesek':'receptek')}
+else if(a==='imp')$('fimp').click();
+else if(a==='ren'){var w=find(D.w,S.id),n2=prompt('Az edzés neve:',w.name);if(n2){w.name=n2;save();R()}}
+else if(a==='up'||a==='dn'){var ex=find(D.w,S.id).ex,i=ex.findIndex(function(e){return e.id===id}),j=a==='up'?i-1:i+1,t=ex[i];ex[i]=ex[j];ex[j]=t;save();R()}
+else if(a==='xcp'){var ex2=find(D.w,S.id).ex,i2=ex2.findIndex(function(e){return e.id===id}),o2=cl(ex2[i2]);o2.id=u();ex2.splice(i2+1,0,o2);save();R()}
+else if(a==='xe')xopen(id);else if(a==='xnew')xopen(null);
+else if(a==='xpick')img(function(d){XE=d;xshow()});else if(a==='xclr'){XE='';xshow()}
+else if(a==='xcan')$('dlg').close();
+else if(a==='xdel'){if(confirm('Biztosan törlöd?')){var w3=find(D.w,S.id);w3.ex=w3.ex.filter(function(e){return e.id!==XI});save();R();$('dlg').close()}}
+else if(a==='xsave'){var w4=find(D.w,S.id),d={name:$('xn').value.trim()||'Gyakorlat',work:Math.max(1,parseInt($('xw').value,10)||30),rest:Math.max(0,parseInt($('xr').value,10)||0),img:XE};
+if(XI){var e4=find(w4.ex,XI);e4.name=d.name;e4.work=d.work;e4.rest=d.rest;e4.img=d.img}else{d.id=u();w4.ex.push(d)}save();R();$('dlg').close()}
+else if(a==='start')start();
+else if(a==='m'){if(S.srv>1){S.srv--;R()}}else if(a==='p'){S.srv++;R()}
+else if(a==='tick'){var r=find(D.r,S.id);r.chk=r.chk||{};r.chk[b.getAttribute('data-i')]=b.checked;save();b.closest('.chk').classList.toggle('on',b.checked)}
+else if(a==='redit'){E=cl(find(D.r,S.id));H.push([S.v,S.id]);S={v:'re'};R()}
+else if(a==='ex1r'){var r2=find(D.r,S.id);exp('rl',[r2],r2.name)}
+else if(a==='rpick')img(function(d){E.img=d;R()});else if(a==='rclr'){E.img='';R()}
+else if(a==='riadd'){E.ing.push({n:'',a:'',u:'g'});R()}else if(a==='ridel'){E.ing.splice(+b.getAttribute('data-i'),1);R()}
+else if(a==='rsave'){var isNew=!E.id,s=Math.max(1,parseInt(E.serv,10)||1);E.serv=s;E.name=(E.name||'').trim()||'Recept';E.ing=E.ing.filter(function(g){return g.n.trim()||g.a}).map(function(g){return{n:g.n,a:parseFloat(String(g.a).replace(',','.'))||0,u:g.u}});
+if(E.id){var i5=D.r.findIndex(function(x){return x.id===E.id});E.chk={};D.r[i5]=E}else{E.id=u();E.chk={};D.r.push(E)}save();var id6=E.id;E=null;H.pop();S={v:'rv',id:id6,srv:find(D.r,id6).serv};if(isNew)H.push(['rl',null]);R()}
+else if(a==='ppause')ppause();else if(a==='pnext')padv(1,1);else if(a==='pprev')pprev();else if(a==='pclose')pclose()});
+/* hang + lejátszó */
+var ac=null,ph=[],ix=0,endAt=0,rem=0,paused=false,tm=null,last=-1,lock=null,PL=[];
+function bp(f,d,w){if(!ac)return;var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(w||0);o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.6,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+function start(){PL=find(D.w,S.id).ex;if(!PL.length)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ph=[{t:'prep',dur:5,i:0}];PL.forEach(function(e,i){ph.push({t:'work',dur:e.work,i:i});if(i<PL.length-1&&e.rest>0)ph.push({t:'rest',dur:e.rest,i:i+1})});
+paused=false;$('pp').textContent='⏸';sp(0);bp(988,.15);clearInterval(tm);tm=setInterval(loop,150);try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){lock=l}).catch(function(){})}catch(e){}}
+function sp(n){ix=n;var p=ph[n],e=PL[p.i];last=-1;rem=p.dur*1000;endAt=Date.now()+rem;$('play').className='on'+(p.t==='rest'?' rest':'');
+$('pph').textContent=p.t==='work'?'Munka':p.t==='prep'?'Készülj':'Pihenő';$('pn').textContent=e.name;
+var nx=null;for(var k=n+1;k<ph.length;k++)if(ph[k].t==='work'){nx=PL[ph[k].i];break}
+$('px').textContent=p.t==='work'?(nx?'Következő: '+nx.name:'Ez az utolsó gyakorlat'):'Következő gyakorlat';
+$('pi').style.backgroundImage=e.img?'url('+e.img+')':'';$('pi').style.visibility=e.img?'visible':'hidden';$('pb').style.width=(n/ph.length*100)+'%';paint()}
+function paint(){var s=Math.ceil((paused?rem:Math.max(0,endAt-Date.now()))/1000);$('pc').textContent=s;return s}
+function loop(){if(paused)return;var s=paint();if(s!==last){last=s;if(s>0&&s<=3)bp(880,.12)}if(endAt-Date.now()<=0)padv(1)}
+function padv(d,m){if($('play').classList.contains('done'))return;if(m){paused=false;$('pp').textContent='⏸'}var n=ix+d;if(n>=ph.length){bp(988,.2);bp(1318,.2,.25);bp(1760,.5,.5);clearInterval(tm);$('play').className='on done';$('pph').textContent='Kész';$('pn').textContent='Szép munka!';$('pc').textContent='✓';$('px').textContent='';$('pi').style.visibility='hidden';$('pb').style.width='100%';$('pp').textContent='↺';return}
+var w=ph[n].t==='work';bp(w?1318:988,.35);bp(w?1760:1318,.25,.18);sp(n)}
+function pprev(){if($('play').classList.contains('done'))return;paused=false;$('pp').textContent='⏸';var el=ph[ix].dur*1000-(endAt-Date.now());if(el>2000||!ix)sp(ix);else{var n=ix-1;if(ph[n].t==='rest')n=Math.max(0,n-1);sp(n)}}
+function ppause(){if($('play').classList.contains('done')){start();return}if(paused){paused=false;endAt=Date.now()+rem;$('pp').textContent='⏸'}else{rem=Math.max(0,endAt-Date.now());paused=true;$('pp').textContent='▶'}}
+function pclose(){if(!$('play').classList.contains('done')&&!confirm('Kilépsz az edzésből?'))return;clearInterval(tm);$('play').className='';try{if(lock){lock.release();lock=null}}catch(e){}}
+R();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
