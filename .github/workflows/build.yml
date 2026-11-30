@@ -26,6 +26,9 @@ jobs:
           cp index.html www/index.html
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/share@7 @capacitor/filesystem@7
+          npm install @fontsource/newsreader
+          mkdir -p www/fonts
+          cp node_modules/@fontsource/newsreader/files/newsreader-{latin,latin-ext}-{400,500,700}-normal.woff2 www/fonts/
           npx cap init "Paragon" com.krisztian.edzesido --web-dir=www
           npx cap add android
           npx cap sync android
