@@ -33,6 +33,15 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Ikon es inditokepernyo beepitese
+        continue-on-error: true
+        run: |
+          mkdir -p assets
+          cp icon-only.png icon-foreground.png icon-background.png splash.png assets/
+          cp splash.png assets/splash-dark.png
+          npm install @capacitor/assets
+          npx capacitor-assets generate --android --iconBackgroundColor '#262624' --iconBackgroundColorDark '#262624' --splashBackgroundColor '#262624' --splashBackgroundColorDark '#262624'
+
       - name: Kepernyo ne aludjon el edzes kozben
         run: |
           f=$(find android/app/src/main -name MainActivity.java | head -n 1)
