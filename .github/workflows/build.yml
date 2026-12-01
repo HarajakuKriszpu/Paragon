@@ -37,7 +37,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p assets
-          cp icon-only.png icon-foreground.png icon-background.png splash.png assets/
+          cp .github/workflows/icon-only.png .github/workflows/icon-foreground.png .github/workflows/icon-background.png .github/workflows/splash.png assets/
           cp splash.png assets/splash-dark.png
           npm install @capacitor/assets
           npx capacitor-assets generate --android --iconBackgroundColor '#262624' --iconBackgroundColorDark '#262624' --splashBackgroundColor '#262624' --splashBackgroundColorDark '#262624'
